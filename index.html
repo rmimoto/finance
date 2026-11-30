@@ -53,8 +53,18 @@ input.cell-in:focus{outline:none;border-color:#a855f7}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 12px;font-size:12px;color:#cbd5e1}
 .legend .sw{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .footer{text-align:center;color:#64748b;font-size:11px;padding:16px}
+
+.btn-ghost{background:transparent;border-color:rgba(148,163,184,0.2);color:#94a3b8}
+.btn-ghost:hover{color:#e2e8f0;border-color:rgba(148,163,184,0.4)}
+.legend-note{color:#94a3b8;font-size:12px;margin:4px 0 10px;line-height:1.5}
+.hover-tip .tip-title{color:#e2e8f0;font-weight:700;font-size:11px;margin-bottom:5px}
+.hover-tip .tip-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;font-size:12px}
+.tip-swatch{display:inline-block;width:10px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+input[type="number"]{background:rgba(15,23,42,0.6);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);border-radius:6px;padding:5px 8px;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+input[type="number"]:focus{outline:none;border-color:#a855f7}
 </style></head><body><div class="wrap">
-<div class="header"><h1>💰 Dashboard Financeiro - Renan</h1><p>Jan → Out/26 realizado · Nov/26 em curso · Dez/26 → Dez/27 provisionado · Atualizado em 30/11/2026</p></div><div class="banner banner-yellow">Atencao: ⚠️ Pagamentos em Nov em 98% das entradas (>90%); ⚠️ Dezembro provisionado com resultado baixo; ⚠️ Cartao com fatura acima de R$ 2.500 (max: R$ 3321.07)</div><div class="tabs" role="tablist"><button class="tab active" onclick="showTab(event,'visao')">📊 Visao Geral</button><button class="tab" onclick="showTab(event,'mensal')">📅 Mes a Mes</button><button class="tab" onclick="showTab(event,'dre')">📋 DRE</button><button class="tab" onclick="showTab(event,'insights')">💡 Insights</button><button class="tab" onclick="showTab(event,'cenarios')">🎯 Cenarios A/B/C/D</button><button class="tab" onclick="showTab(event,'cartoes')">💳 Cartoes</button></div><div id="visao" class="panel active">
+<div class="header"><h1>💰 Dashboard Financeiro - Renan</h1><p>Jan → Out/26 realizado · Nov/26 em curso · Dez/26 → Dez/27 provisionado · Atualizado em 30/11/2026</p></div><div class="banner banner-yellow">Atencao: ⚠️ Pagamentos em Nov em 98% das entradas (>90%); ⚠️ Dezembro provisionado com resultado baixo; ⚠️ Cartao com fatura acima de R$ 2.500 (max: R$ 3321.07)</div><div class="tabs" role="tablist"><button class="tab active" onclick="showTab(event,'visao')">📊 Visao Geral</button><button class="tab" onclick="showTab(event,'mensal')">📅 Mes a Mes</button><button class="tab" onclick="showTab(event,'dre')">📋 DRE</button><button class="tab" onclick="showTab(event,'insights')">💡 Insights</button><button class="tab" onclick="showTab(event,'cenarios')">🎯 Cenarios A/B/C/D</button><button class="tab" onclick="showTab(event,'cartoes')">💳 Cartoes</button>
+<button class="tab" onclick="showTab(event,'invest')">📈 Investimentos</button></div><div id="visao" class="panel active">
 <div class="grid grid-4">
 <div class="card"><div class="lbl">Receita (Out/26)</div><div class="val pos">R$ 14.195,49</div><div class="sub">vs DRE orcado R$ 14.755,54</div></div>
 <div class="card"><div class="lbl">Gasto (Out/26)</div><div class="val neg">R$ 11.600,95</div><div class="sub">vs DRE orcado R$ 13.925,87</div></div>
@@ -196,8 +206,104 @@ input.cell-in:focus{outline:none;border-color:#a855f7}
 <div class="hover-tip" id="tip-crd"></div>
 </div></div>
 <div class="section"><h2>🚨 Alertas de Cartoes</h2><div style="padding:10px;background:rgba(245,158,11,0.1);border-left:3px solid #f59e0b;border-radius:6px;color:#fde68a">⚠️ Nubank Jan/26: R$ 3.321,07<br>⚠️ Itau Fev/26: R$ 2.769,51<br>⚠️ Itau Nov/26: R$ 2.621,68<br>⚠️ Bradesco Nov/26: R$ 2.795,62<br>⚠️ Bradesco Dez/26: R$ 3.155,73</div></div>
-</div><div class="footer">Ultima atualizacao: 30/11/2026 · Fonte: fluxo.novo.xlsx · Horizonte: Jan/26 → Dez/27 (24 meses)</div></div><script>
-var TAB_IDS = ['visao','mensal','dre','insights','cenarios','cartoes'];
+</div><div id="invest" class="panel">
+  <div class="section">
+    <h2>📈 Simulador de Investimentos · Juros compostos com aportes mensais</h2>
+    <div class="legend-note">Fórmula: FV = PV · (1+i)<sup>n</sup> + PMT · [(1+i)<sup>n</sup> − 1] / i. Edite os campos e o gráfico recalcula em tempo real. A taxa <strong>i</strong> é mensal. Taxas de referência em 24/11/2026: CDI ~0,89% a.m. (~11,25% a.a.) · Poupança ~0,69% a.m. · Tesouro IPCA+ ~0,75% a.m. real.</div>
+
+    <div class="grid grid-4" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+      <div class="card" style="border-top:3px solid #3b82f6">
+        <div class="lbl">PV · Valor presente (R$)</div>
+        <div style="margin-top:6px"><input type="number" id="inv-pv" value="6174.59" step="100" style="width:100%"></div>
+        <div class="sub">Saldo inicial · default = saldo Out/26</div>
+      </div>
+      <div class="card" style="border-top:3px solid #22c55e">
+        <div class="lbl">PMT · Aporte mensal (R$)</div>
+        <div style="margin-top:6px"><input type="number" id="inv-pmt" value="1000" step="50" style="width:100%"></div>
+        <div class="sub">Quanto você investe todo mês</div>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b">
+        <div class="lbl">i · Taxa mensal (%)</div>
+        <div style="margin-top:6px"><input type="number" id="inv-i" value="0.89" step="0.01" style="width:100%"></div>
+        <div class="sub">Ex.: CDI 0,89% · Poup. 0,69%</div>
+      </div>
+      <div class="card" style="border-top:3px solid #a855f7">
+        <div class="lbl">n · Prazo (meses)</div>
+        <div style="margin-top:6px"><input type="number" id="inv-n" value="60" step="1" style="width:100%"></div>
+        <div class="sub">60 = 5 anos · 120 = 10 anos</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <button class="btn" onclick="setInvPreset('cdi')">💵 CDI (0,89% a.m.)</button>
+      <button class="btn" onclick="setInvPreset('poup')">🏦 Poupança (0,69% a.m.)</button>
+      <button class="btn" onclick="setInvPreset('ipca')">📊 Tesouro IPCA+ (0,75% a.m.)</button>
+      <button class="btn" onclick="setInvPreset('acao')">📈 Ações long-term (1,00% a.m.)</button>
+      <button class="btn btn-ghost" onclick="setInvHorizon(60)">5 anos</button>
+      <button class="btn btn-ghost" onclick="setInvHorizon(120)">10 anos</button>
+      <button class="btn btn-ghost" onclick="setInvHorizon(240)">20 anos</button>
+      <button class="btn btn-ghost" onclick="setInvHorizon(360)">30 anos</button>
+    </div>
+
+    <div class="grid grid-4" style="grid-template-columns:repeat(4,1fr)">
+      <div class="card"><div class="lbl">FV · Valor Futuro</div><div class="val pos" id="inv-fv">—</div><div class="sub">Patrimônio ao fim do prazo</div></div>
+      <div class="card"><div class="lbl">Total aportado</div><div class="val" id="inv-aportado">—</div><div class="sub">PV + (PMT × n)</div></div>
+      <div class="card"><div class="lbl">Juros acumulados</div><div class="val warn" id="inv-juros">—</div><div class="sub">FV − total aportado</div></div>
+      <div class="card"><div class="lbl">Taxa anual equivalente</div><div class="val" id="inv-i-anual">—</div><div class="sub">(1+i)<sup>12</sup> − 1</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📊 Evolução do patrimônio</h2>
+    <div class="chart-wrap" id="wrap-inv">
+      <svg id="svg-inv" viewBox="0 0 880 300" preserveAspectRatio="none">
+        <line x1="60" y1="20" x2="60" y2="260" stroke="rgba(148,163,184,0.2)"/>
+        <line x1="60" y1="260" x2="860" y2="260" stroke="rgba(148,163,184,0.2)"/>
+        <text x="60" y="14" fill="#94a3b8" font-size="11" id="inv-chart-title">Patrimônio total vs. Total aportado</text>
+        <g id="inv-y-labels"></g>
+        <g id="inv-x-labels"></g>
+        <polyline id="inv-poly-aport" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" points=""/>
+        <polyline id="inv-poly-fv" fill="none" stroke="#22c55e" stroke-width="2.5" points=""/>
+        <polygon id="inv-poly-area" fill="url(#gradInv)" points=""/>
+        <defs>
+          <linearGradient id="gradInv" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g font-size="10" fill="#94a3b8">
+          <rect x="60" y="2" width="10" height="3" fill="#64748b"/><text x="75" y="7">Total aportado</text>
+          <rect x="170" y="2" width="10" height="3" fill="#22c55e"/><text x="185" y="7">Patrimônio (com juros)</text>
+        </g>
+        <line id="cross-inv" x1="0" y1="20" x2="0" y2="260" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,3" style="display:none"/>
+        <circle id="hov-inv-fv" cx="0" cy="0" r="5" fill="#22c55e" stroke="#fff" stroke-width="1.5" style="display:none"/>
+        <circle id="hov-inv-ap" cx="0" cy="0" r="5" fill="#64748b" stroke="#fff" stroke-width="1.5" style="display:none"/>
+        <rect id="overlay-inv" x="60" y="20" width="800" height="240" fill="#000" opacity="0" pointer-events="all" style="cursor:crosshair"/>
+      </svg>
+      <div class="hover-tip" id="tip-inv"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📋 Cronograma anual · marcos de patrimônio</h2>
+    <div class="legend-note">Snapshot ao fim de cada ano (mês 12, 24, 36, …). Use para planejar objetivos: carro, entrada de imóvel, aposentadoria.</div>
+    <table class="tbl-num" id="inv-schedule">
+      <thead><tr><th>Ano</th><th>Mês (n)</th><th>Total aportado</th><th>Juros acumulados</th><th>Patrimônio</th><th>% juros no total</th></tr></thead>
+      <tbody id="inv-schedule-body"></tbody>
+    </table>
+  </div>
+
+  <div class="section" style="border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.05)">
+    <h3>💡 Como usar este simulador</h3>
+    <p><strong>Passo 1</strong> — Preencha <strong>PV</strong> com o quanto você tem hoje para começar (pode ser 0, ou seu saldo em caixa / reserva).</p>
+    <p><strong>Passo 2</strong> — Em <strong>PMT</strong>, coloque o quanto consegue investir todo mês (sem comprometer o fluxo — recomendável usar o "sobra" dos Cenários B/C).</p>
+    <p><strong>Passo 3</strong> — Em <strong>i</strong>, escolha uma taxa mensal realista. Os botões já trazem presets: CDI, Poupança, Tesouro IPCA+, Ações. Se for investir em um CDB que paga 110% do CDI, multiplique: 0,89% × 1,10 = 0,98% a.m.</p>
+    <p><strong>Passo 4</strong> — Em <strong>n</strong>, defina o horizonte. 60 meses (5 anos) para carro, 120 (10 anos) para imóvel, 240+ (20+ anos) para aposentadoria.</p>
+    <p><strong>Observações:</strong> este simulador trata a taxa como líquida (sem IR) e constante. Para render real, desconte inflação (~0,4% a.m.) e, em renda fixa, IR regressivo (22,5% até 15% conforme o prazo). Para fundos e ações, há variações — use como estimativa de longo prazo, não garantia.</p>
+  </div>
+</div>
+<div class="footer">Ultima atualizacao: 30/11/2026 · Fonte: fluxo.novo.xlsx · Horizonte: Jan/26 → Dez/27 (24 meses)</div></div><script>
+var TAB_IDS = ['visao','mensal','dre','insights','cenarios','cartoes','invest'];
 function showTab(ev,id){
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
@@ -315,5 +421,139 @@ document.addEventListener('DOMContentLoaded', function(){
   series: [{name:'Itau', color:'#ef4444', values: [1784.4800000000002, 2769.51, 1083.29, 1023.6733333333333, 811.52, 958.6800000000001, 1365.83, null, 1823.9500000000003, 2407.1799999999994, 2621.676666666667, 1923.6925, 1424.2024999999999, 482.61249999999995, 378.51916666666665, 123.75666666666666, 123.75666666666666, 100.0, 100.0, 100.0, 100.0, 100.0, null, null]},
    {name:'Nubank Feh', color:'#a855f7', values: [3321.066666666667, 1643.2166666666667, 1583.6508333333336, 1767.9141666666667, 2365.0775, 2133.32, 1444.2816666666663, 1932.7083333333335, 2394.3233333333337, 1425.6366666666668, 1796.9533333333334, 1573.32, 827.5866666666667, 758.6966666666667, 650.9066666666666, 337.01, 137.01, 137.01, 137.01, 137.01, 137.01, null, null, null]},
    {name:'Bradesco', color:'#3b82f6', values: [2088.5800000000004, 2147.3199999999997, null, 900.5266666666668, 2030.3400000000006, 2105.6366666666668, 2141.0, 1151.5816666666665, 2300.2799999999997, 1427.95, 2795.620000000001, 3155.726666666667, null, null, null, null, null, null, null, null, null, null, null, null]}]});
+});
+document.addEventListener('DOMContentLoaded', function(){
+  // =========== INVESTIMENTOS simulator ===========
+  function updateInv(){
+    var pv  = parseFloat(document.getElementById('inv-pv').value)  || 0;
+    var pmt = parseFloat(document.getElementById('inv-pmt').value) || 0;
+    var iPct = parseFloat(document.getElementById('inv-i').value) || 0;
+    var n   = Math.max(1, Math.min(600, parseInt(document.getElementById('inv-n').value)||0));
+    var i = iPct/100;
+
+    // Build series: for k from 0..n
+    var saldo = pv, aport = pv;
+    var saldoArr = [pv], aportArr = [pv];
+    for(var k=1;k<=n;k++){
+      saldo = saldo*(1+i) + pmt;
+      aport = aport + pmt;
+      saldoArr.push(saldo);
+      aportArr.push(aport);
+    }
+    var fv = saldoArr[n], totalAportado = aportArr[n], juros = fv - totalAportado;
+    document.getElementById('inv-fv').textContent = brl(fv);
+    document.getElementById('inv-aportado').textContent = brl(totalAportado);
+    document.getElementById('inv-juros').textContent = brl(juros);
+    var iAnual = (Math.pow(1+i, 12) - 1) * 100;
+    document.getElementById('inv-i-anual').textContent = iAnual.toFixed(2).replace('.',',')+'%';
+
+    // Chart: xs 60..860, ys 20..260 (same bounds)
+    var xMin = 80, xMax = 860, yMin = 20, yMax = 260;
+    var maxVal = Math.max(fv, totalAportado, 1);
+    function yScale(v){ return yMax - v/maxVal * (yMax-yMin); }
+    function xScale(k){ return xMin + (k/n) * (xMax-xMin); }
+    var ptsFV = saldoArr.map(function(v,k){ return xScale(k)+','+yScale(v).toFixed(2); }).join(' ');
+    var ptsAp = aportArr.map(function(v,k){ return xScale(k)+','+yScale(v).toFixed(2); }).join(' ');
+    document.getElementById('inv-poly-fv').setAttribute('points', ptsFV);
+    document.getElementById('inv-poly-aport').setAttribute('points', ptsAp);
+    var areaPts = ptsFV + ' ' + xScale(n)+','+yMax + ' ' + xMin+','+yMax;
+    document.getElementById('inv-poly-area').setAttribute('points', areaPts);
+
+    // y labels (5 steps)
+    var yLabG = document.getElementById('inv-y-labels');
+    yLabG.innerHTML = '';
+    for(var s=0;s<=5;s++){
+      var val = maxVal * (1 - s/5);
+      var y = yMin + (yMax-yMin) * s/5;
+      yLabG.innerHTML += '<text x="50" y="'+(y+3)+'" text-anchor="end" fill="#94a3b8" font-size="10">'+(val>=1000? (val/1000).toFixed(0)+'k' : val.toFixed(0))+'</text>';
+      yLabG.innerHTML += '<line x1="60" y1="'+y+'" x2="860" y2="'+y+'" stroke="rgba(148,163,184,0.06)" stroke-dasharray="2,3"/>';
+    }
+    // x labels: every 12 months (year marks)
+    var xLabG = document.getElementById('inv-x-labels');
+    xLabG.innerHTML = '';
+    var steps = Math.min(10, Math.ceil(n/12));
+    var periodStep = Math.ceil(n/steps);
+    for(var k=0;k<=n;k+=periodStep){
+      var lbl = (k/12).toFixed(k%12===0?0:1)+'a';
+      xLabG.innerHTML += '<text x="'+xScale(k)+'" y="280" text-anchor="middle" fill="#94a3b8" font-size="10">'+lbl+'</text>';
+    }
+    if(n % periodStep !== 0){
+      xLabG.innerHTML += '<text x="'+xScale(n)+'" y="280" text-anchor="middle" fill="#94a3b8" font-size="10">'+(n/12).toFixed(1)+'a</text>';
+    }
+
+    // Schedule table (annual snapshots)
+    var tbody = document.getElementById('inv-schedule-body');
+    tbody.innerHTML = '';
+    for(var yr=1;yr<=Math.ceil(n/12);yr++){
+      var k = Math.min(yr*12, n);
+      var ap = aportArr[k], sa = saldoArr[k], jr = sa - ap;
+      var pct = ap>0 ? (jr/ap*100).toFixed(1).replace('.',',')+'%' : '—';
+      var row = '<tr><td>Ano '+yr+'</td><td>'+k+'</td><td>'+brl(ap)+'</td><td class="warn">'+brl(jr)+'</td><td class="pos"><strong>'+brl(sa)+'</strong></td><td>'+pct+'</td></tr>';
+      tbody.innerHTML += row;
+    }
+
+    // store for hover
+    window._invData = {saldoArr:saldoArr, aportArr:aportArr, n:n, xScale:xScale, yScale:yScale, maxVal:maxVal};
+  }
+
+  function setInvPreset(kind){
+    var map = {cdi:0.89, poup:0.69, ipca:0.75, acao:1.00};
+    document.getElementById('inv-i').value = map[kind] || 0.89;
+    updateInv();
+  }
+  function setInvHorizon(m){
+    document.getElementById('inv-n').value = m;
+    updateInv();
+  }
+  window.setInvPreset = setInvPreset;
+  window.setInvHorizon = setInvHorizon;
+
+  ['inv-pv','inv-pmt','inv-i','inv-n'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('input', updateInv);
+  });
+  updateInv();
+
+  // Invest chart hover
+  var invOverlay = document.getElementById('overlay-inv');
+  var invCross = document.getElementById('cross-inv');
+  var invTip = document.getElementById('tip-inv');
+  var invWrap = document.getElementById('wrap-inv');
+  var invSvg = document.getElementById('svg-inv');
+  if(invOverlay){
+    invOverlay.addEventListener('mousemove', function(e){
+      if(!window._invData) return;
+      var d = window._invData;
+      var rct = invSvg.getBoundingClientRect();
+      var vb = invSvg.viewBox.baseVal;
+      var scaleX = vb.width / rct.width;
+      var mx = (e.clientX - rct.left) * scaleX;
+      // map mx to k
+      var k = Math.round((mx - 80)/(860-80) * d.n);
+      k = Math.max(0, Math.min(d.n, k));
+      var x = d.xScale(k);
+      invCross.setAttribute('x1', x); invCross.setAttribute('x2', x); invCross.style.display='';
+      var fv = d.saldoArr[k], ap = d.aportArr[k];
+      var html = '<div class="tip-title">Mês '+k+' · Ano '+(k/12).toFixed(1).replace('.',',')+'</div>';
+      html += '<div class="tip-row"><span><span class="tip-swatch" style="background:#22c55e"></span>Patrimônio</span><span>'+brl(fv)+'</span></div>';
+      html += '<div class="tip-row"><span><span class="tip-swatch" style="background:#64748b"></span>Aportado</span><span>'+brl(ap)+'</span></div>';
+      html += '<div class="tip-row"><span>Juros</span><span style="color:#f59e0b">'+brl(fv-ap)+'</span></div>';
+      invTip.innerHTML = html; invTip.style.display='block';
+      var hovFV = document.getElementById('hov-inv-fv');
+      var hovAp = document.getElementById('hov-inv-ap');
+      hovFV.style.display=''; hovFV.setAttribute('cx', x); hovFV.setAttribute('cy', d.yScale(fv));
+      hovAp.style.display=''; hovAp.setAttribute('cx', x); hovAp.setAttribute('cy', d.yScale(ap));
+      var rctW = invWrap.getBoundingClientRect();
+      var left = e.clientX - rctW.left + 14;
+      var top = e.clientY - rctW.top + 14;
+      if(left + 200 > rctW.width) left = e.clientX - rctW.left - 200;
+      invTip.style.left = left+'px'; invTip.style.top = top+'px';
+    });
+    invOverlay.addEventListener('mouseleave', function(){
+      invCross.style.display='none'; invTip.style.display='none';
+      document.getElementById('hov-inv-fv').style.display='none';
+      document.getElementById('hov-inv-ap').style.display='none';
+    });
+  }
 });
 </script></body></html>
